@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>李儒鹏 - 软件开发工程师简历</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f5f7fa;
+            padding: 24px;
+            color: #1e2a3a;
+            line-height: 1.6;
+        }
+
+        .resume-container {
+            max-width: 940px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px 48px 48px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border-radius: 6px;
+        }
+
+        /* ===== 头部全新排版 ===== */
+        .header {
+            display: flex;
+            gap: 32px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #003366;
+            margin-bottom: 28px;
+        }
+
+        .header-left {
+            flex-shrink: 0;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+            display: block;
+        }
+
+        .header-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* —— 姓名 —— */
+        .name-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .name {
+            font-size: 30px;
+            font-weight: 700;
+            color: #003366;
+            letter-spacing: 2px;
+        }
+
+        .status-badge {
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+            background: #003366;
+            padding: 2px 16px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* —— 联系方式（重点突出个人主页 & 开源项目） —— */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 22px;
+            padding: 8px 0 6px;
+            border-bottom: 1px dashed #e2e8f0;
+            margin-bottom: 10px;
+        }
+
+        .contact-item {
+            font-size: 14px;
+            color: #2d3748;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact-item .icon {
+            font-size: 15px;
+            margin-right: 2px;
+        }
+
+        /* 重点突出：个人主页 & 开源项目 */
+        .contact-item.highlight {
+            background: #f0f4ff;
+            padding: 2px 14px 2px 10px;
+            border-radius: 20px;
+            border: 1px solid #d6e4ff;
+            font-weight: 500;
+        }
+
+        .contact-item.highlight a {
+            color: #003366;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item.highlight a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-item .label {
+            color: #718096;
+            font-weight: 400;
+        }
+
+        /* —— 基础信息网格（整洁卡片风格） —— */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px 18px;
+            padding-top: 4px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: baseline;
+            font-size: 14px;
+        }
+
+        .info-item .tag {
+            color: #8896a8;
+            font-size: 12px;
+            min-width: 56px;
+            flex-shrink: 0;
+        }
+
+        .info-item .value {
+            color: #1e2a3a;
+            font-weight: 500;
+        }
+
+        /* 工作经验 特殊高亮 */
+        .info-item .value.experience {
+            color: #003366;
+            font-weight: 700;
+            background: #eef4ff;
+            padding: 0 10px 0 6px;
+            border-radius: 12px;
+        }
+
+        /* ===== 章节标题 ===== */
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #003366;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 28px;
+            margin-bottom: 16px;
+        }
+
+        /* ===== 求职意向 ===== */
+        .job-intent {
+            font-size: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 32px;
+        }
+
+        .job-intent strong {
+            color: #1e2a3a;
+        }
+
+        /* ===== 专业摘要 ===== */
+        .summary ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .summary li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .summary li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #003366;
+            font-weight: 700;
+        }
+
+        /* ===== 工作经历 ===== */
+        .job {
+            margin-bottom: 22px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .job-company {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+
+        .job-position {
+            font-size: 14px;
+            color: #4a5568;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        .job-date {
+            font-size: 13px;
+            color: #8896a8;
+            white-space: nowrap;
+        }
+
+        .job ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .job li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #003366;
+            font-weight: 700;
+        }
+
+        /* ===== 教育背景 ===== */
+        .education {
+            margin-bottom: 14px;
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 3px;
+        }
+
+        .edu-school {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e2a3a;
+        }
+
+        .edu-major {
+            font-size: 14px;
+            color: #4a5568;
+            margin-left: 8px;
+        }
+
+        .edu-date {
+            font-size: 13px;
+            color: #8896a8;
+        }
+
+        .edu-desc {
+            font-size: 13px;
+            color: #5a6a7e;
+            padding-left: 0;
+        }
+
+        /* ===== 技能表格 ===== */
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .skills-table td {
+            padding: 7px 12px 7px 0;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: top;
+        }
+
+        .skills-table td:first-child {
+            width: 96px;
+            font-weight: 700;
+            color: #003366;
+            white-space: nowrap;
+        }
+
+        /* ===== 证书 ===== */
+        .certificates ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .certificates li {
+            position: relative;
+            padding-left: 18px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .certificates li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #003366;
+            font-weight: 700;
+        }
+
+        /* ===== 个人特点 ===== */
+        .personal-traits {
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 720px) {
+            .resume-container {
+                padding: 24px 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: center;
+                gap: 18px;
+            }
+
+            .header-left {
+                flex-shrink: 0;
+            }
+
+            .profile-photo {
+                width: 100px;
+                height: 130px;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .name-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .contact-row {
+                justify-content: center;
+                gap: 6px 14px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 12px;
+            }
+
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2px;
+            }
+
+            .skills-table td {
+                display: block;
+                padding: 4px 0;
+                border-bottom: none;
+            }
+
+            .skills-table td:first-child {
+                width: auto;
+                padding-top: 8px;
+            }
+
+            .skills-table tr {
+                display: block;
+                border-bottom: 1px solid #edf2f7;
+                padding: 6px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+
+            .contact-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+
+            .job-intent {
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+
+        .page-break {
+            display: none;
+        }
+
+        /* ===== 打印 ===== */
+        @page {
+            size: A4;
+            margin: 10mm 12mm 16mm;
+        }
+
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                padding: 0;
+                border-radius: 0;
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .header {
+                display: flex;
+                flex-direction: row;
+                gap: 28px;
+                padding-bottom: 16px;
+                margin-bottom: 18px;
+                page-break-inside: avoid;
+            }
+
+            .profile-photo {
+                width: 110px;
+                height: 140px;
+            }
+
+            .name {
+                font-size: 26px;
+            }
+
+            .contact-item {
+                font-size: 14px;
+            }
+
+            .contact-item.highlight {
+                background: #f0f4ff !important;
+                border-color: #d6e4ff !important;
+                padding: 2px 14px 2px 10px;
+            }
+
+            .info-item .value.experience {
+                background: #eef4ff !important;
+            }
+
+            .status-badge {
+                background: #003366 !important;
+                color: #fff !important;
+            }
+
+            .section-title {
+                font-size: 17px;
+                margin-top: 16px;
+                margin-bottom: 10px;
+                padding-bottom: 4px;
+            }
+
+            /* 仅对非工作经历的小区块保持不跨页（摘要、教育、技能等区块内容少） */
+            .summary,
+            .job-intent-section,
+            .education-section,
+            .skills-section,
+            .certificates,
+            .personal-section {
+                page-break-inside: avoid;
+            }
+
+            /* 工作经历允许自然跨页 */
+            .job {
+                margin-bottom: 16px;
+            }
+
+            .job li {
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+            .job ul {
+                margin-bottom: 0;
+            }
+
+            .skills-table {
+                font-size: 14px;
+            }
+
+            .skills-table td {
+                padding: 6px 12px 6px 0;
+                border-bottom: 1px solid #edf2f7;
+            }
+
+            a {
+                text-decoration: none;
+                color: #003366;
+            }
+
+            .contact-row {
+                border-bottom: 1px dashed #e2e8f0;
+                padding: 6px 0 6px;
+                margin-bottom: 8px;
+            }
+
+            .info-grid {
+                display: flex !important;
+                gap: 2px !important;
+            }
+
+            .info-grid .contact-item {
+                background: #f0f4ff;
+                padding: 2px 14px 2px 10px;
+                border-radius: 20px;
+                border: 1px solid #d6e4ff;
+                font-size: 12px;
+            }
+
+            .job-intent {
+                font-size: 14px;
+                gap: 6px 24px;
+            }
+
+            .summary li {
+                font-size: 14px;
+                margin-bottom: 4px;
+            }
+
+            .education {
+                margin-bottom: 10px;
+            }
+
+            .edu-school {
+                font-size: 15px;
+            }
+
+            .edu-major {
+                font-size: 14px;
+            }
+
+            .edu-date {
+                font-size: 13px;
+            }
+
+            .edu-desc {
+                font-size: 13px;
+            }
+
+            .certificates li {
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+
+            .personal-traits {
+                font-size: 14px;
+            }
+
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+
+        <!-- ============================================================ -->
+        <!-- 头部：全新排版 -->
+        <!-- ============================================================ -->
+        <div class="header">
+
+            <!-- 左侧：照片 -->
+            <div class="header-left">
+                <img
+                src="/resume-avatar.jpg"
+                alt="李儒鹏照片"
+                class="profile-photo"
+                />
+            </div>
+
+            <!-- 右侧：信息 -->
+            <div class="header-right">
+
+                <!-- 姓名 + 状态 -->
+                <div class="name-row">
+                    <span class="name">李儒鹏</span>
+                    <span class="status-badge">离职 · 随时到岗</span>
+                </div>
+
+                <!-- 联系方式 -->
+                <div class="contact-row">
+                    <span class="contact-item">
+                        <span class="icon">📞</span> 18671469461
+                    </span>
+                    <span class="contact-item">
+                        <span class="icon">✉️</span> hirupeng@163.com
+                    </span>
+                </div>
+
+                <!-- ★ 个人网站 - 单独成行 -->
+                <div style="margin-bottom: 5px;">
+                    <span class="contact-item highlight" style="margin-right: 8px;">个人主页
+                        <span class="icon">🌐</span>
+                        <a href="https://chenruifang.fun" target="_blank">chenruifang.fun</a>
+                    </span>
+
+
+                <!-- ★ 个人开源项目 - 单独成行 -->
+
+                    <span class="contact-item highlight">个人开源项目
+                    <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" style="display: block; margin: 0 auto; fill:#000;">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    </span>
+                        <a href="https://github.com/hiRupeng/" target="_blank">github.com/hiRupeng</a>
+                    </span>
+                </div>
+
+                <!-- 基础信息网格（整洁卡片风格） -->
+                <div class="info-grid" style="display: flex; gap: 8px;">
+                    <div class="contact-item highlight">
+                        <span class="tag">年龄:</span>
+                        <span class="value">29岁</span>
+                    </div>
+                    <div class="contact-item highlight">
+                        <span class="tag">学历:</span>
+                        <span class="value">本科在读（专升本）</span>
+                    </div>
+                    <div class="contact-item highlight">
+                        <span class="tag">工作经验:</span>
+                        <!-- ★ 工作经验 特殊高亮 -->
+                        <span class="value experience"><strong>5年.NET开发经验</strong></span>
+                    </div>
+                    <!--<div class="contact-item highlight">
+                        <span class="tag">求职状态:</span>
+                        <span class="value">离职,随时到岗</span>
+                    </div>-->
+                    <div class="contact-item highlight">
+                        <!-- ★ 工作经验 特殊高亮 -->
+                        <span class="value experience"><strong>擅用AI编程</strong></span>
+                    </div>
+                </div>
+
+            </div><!-- /header-right -->
+        </div><!-- /header -->
+
+        <!-- ============================================================ -->
+        <!-- 求职意向 -->
+        <!-- ============================================================ -->
+        <div class="section job-intent-section">
+            <div class="section-title">求职意向</div>
+            <div class="job-intent">
+                <span><strong>目标岗位：软件开发工程师（.NET方向）</strong></span>
+                <span>期望城市：杭州</span>
+                <span>期望薪资：10K – 15K</span>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 专业摘要 -->
+        <!-- ============================================================ -->
+        <div class="section summary">
+            <div class="section-title">专业摘要</div>
+            <ul>
+                <li >拥有 <span style="font-weight: bold;">5年以上 .NET 开发经验</li>
+                <li>持有<strong>软考高级证书（信息系统项目管理师）</strong>，具备良好的项目管理意识和质量把控能力</li>
+                <li>精通<strong> C#、 .NET6+/.NET Core、.NET WebAPI</strong>、WinForm / WPF、.NET Framework等技术栈，熟练使用 <strong>Oracle、SQL Server</strong> 数据库</li>
+                <li>具有<strong>五年医疗 HIS 系统研发与维护经验，熟悉医院临床业务全流程</strong></li>
+                <li>具备团队管理经验，曾带领研发团队完成多家三甲医院 HIS 系统上线及电子病历五级评审项目</li>
+                <li>具备较强的钻研精神和问题排查能力，擅长系统性能优化与疑难问题解决</li>
+                <li><strong>善用AI编程工具辅助开发</strong>，在需求分析、代码生成、单元测试及Bug定位等环节显著提升研发效率</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 工作经历（工作经验重点呈现） -->
+        <!-- ============================================================ -->
+        <div class="section job-section">
+            <div class="section-title">工作经历</div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <span class="job-company">联众智慧科技股份有限公司</span>
+                        <span class="job-position">高级 .NET 开发工程师 / 研发组长</span>
+                    </div>
+                    <span class="job-date">2020.05 – 2024.03</span>
+                </div>
+                <ul>
+                    <li>主导医院 HIS 临床业务一体化系统的研发与上线工作，覆盖医生站、护士站、收费等核心业务模块</li>
+                    <li>带领 5 – 8 人研发团队，负责需求分析、任务分配、代码评审及进度把控，成功交付许昌市中心医院、石家庄市第四医院、海宁市人民医院等多家三甲医院项目</li>
+                    <li>推动电子病历系统功能应用水平分级评价工作，助力多家医院通过电子病历五级评审</li>
+                    <li>负责系统性能优化与疑难问题排查，定位并解决内存泄漏等关键技术问题，显著提升系统稳定性</li>
+                    <li>基于 .NET Core 2.0 + Oracle 技术栈搭建后端服务，前端采用 WinForm + DevExpress 控件，实现前后端分离架构</li>
+                    <li>荣获公司 "十佳员工" 称号，年度绩效排名前 10%</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <span class="job-company">武汉瑞康永创科技发展有限公司</span>
+                        <span class="job-position">.NET 开发工程师</span>
+                    </div>
+                    <span class="job-date">2019.05 – 2020.05</span>
+                </div>
+                <ul>
+                    <li>负责黄石市鄂东医疗集团三家医院 HIS 系统的日常维护与技术支持，保障系统 7×24 小时稳定运行</li>
+                    <li>完成医院客户化需求开发，包括业务流程定制、报表开发及系统接口对接等工作</li>
+                    <li>参与医院互联互通标准化成熟度测评相关接口开发，确保数据交互符合国家标准</li>
+                    <li>基于 .NET Framework + SQL Server 技术栈，完成医生站、护士站、收费系统等模块的功能迭代</li>
+                </ul>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <span class="job-company">定颖电子有限公司</span>
+                        <span class="job-position">MES 开发工程师</span>
+                    </div>
+                    <span class="job-date">2017.12 – 2018.12</span>
+                </div>
+                <ul>
+                    <li>负责公司 MES 系统（.NET 平台）及 ERP 系统（Delphi 平台）的二次开发与维护工作</li>
+                    <li>开发数据库存储过程、触发器、定时任务等，实现生产数据实时采集、监控与统计分析</li>
+                    <li>独立完成公司成本分析系统的全部开发工作，为管理层提供数据决策支持</li>
+                    <li>完善品保系统功能，推动品质管理流程数字化，提升生产质量管控能力</li>
+                    <li>处理 MES 系统与生产设备间的通讯问题，保障生产数据准确采集与实时上传</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 打印分页：工作经历与教育背景之间 -->
+        <div class="page-break"></div>
+
+        <!-- ============================================================ -->
+        <!-- 教育背景 -->
+        <!-- ============================================================ -->
+        <div class="section education-section">
+            <div class="section-title">教育背景</div>
+
+            <div class="education">
+                <div class="edu-header">
+                    <div>
+                        <span class="edu-school">武汉科技大学</span>
+                        <span class="edu-major">计算机科学与技术（专升本）</span>
+                    </div>
+                    <span class="edu-date">2024 – 2027</span>
+                </div>
+                <div class="edu-desc">主修课程：数据结构与算法、操作系统、计算机系统原理、高级语言程序设计、互联网及其应用等</div>
+            </div>
+
+            <div class="education">
+                <div class="edu-header">
+                    <div>
+                        <span class="edu-school">武汉软件工程职业学院</span>
+                        <span class="edu-major">电气自动化技术（大专）</span>
+                    </div>
+                    <span class="edu-date">2015 – 2018</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 专业技能 -->
+        <!-- ============================================================ -->
+        <div class="section skills-section">
+            <div class="section-title">专业技能</div>
+            <table class="skills-table">
+                <tr>
+                    <td>后端开发</td>
+                    <td>C#、.NET Core、.NET WebAPI、Redis、EF、.NET Framework、LINQ</td>
+                </tr>
+                <tr>
+                    <td>前端开发</td>
+                    <td>Vue、winForm、WPF、DevExpress 控件、</td>
+                </tr>
+                <tr>
+                    <td>数据库</td>
+                    <td>Oracle（熟练）、SQL Server（熟练）、存储过程、触发器、性能优化</td>
+                </tr>
+                <tr>
+                    <td>开发工具</td>
+                    <td>Git、Visual Studio、Docker（基础）、SVN</td>
+                </tr>
+                <tr>
+                    <td>其他技能</td>
+                    <td>HIS 医疗信息系统、电子病历评级、MES 系统、ERP 系统、项目管理</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 证书与荣誉 -->
+        <!-- ============================================================ -->
+        <div class="section certificates">
+            <div class="section-title">证书与荣誉</div>
+            <ul>
+                <li><strong>信息系统项目管理师（软考高级）</strong>，2026 年</li>
+                <li><strong>联众智慧科技 "十佳员工"</strong>，2022 年</li>
+                <li><strong>年度优秀员工</strong>，2021 年</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- 个人特点 -->
+        <!-- ============================================================ -->
+        <div class="section personal-section">
+            <div class="section-title">个人特点</div>
+            <div class="personal-traits">
+                具备较强的钻研精神，善于分析和解决复杂技术问题；有团队管理经验，能够有效协调资源推动项目交付；熟悉医疗行业业务，对 HIS 系统有深入理解。
+            </div>
+        </div>
+
+    </div><!-- /resume-container -->
+</body>
+</html>
